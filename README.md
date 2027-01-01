@@ -11,8 +11,40 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Run the API in Codespaces
+
+The configured Codespace uses Python 3.10 and the virtual environment at
+`/home/vscode/venv`. The project dependencies are installed there when the
+container is built, and VS Code selects that environment as the Python
+interpreter.
+
+When Codespaces attaches, its Uvicorn command starts the API automatically
+with reload enabled. Port 8000 is forwarded and labeled **Application**; the
+preview opens automatically. Forwarded ports are private by default. If you
+need to reopen it, use the **Ports** tab and open port 8000 in the browser.
+
+The root page redirects to `/docs`. To list Spain's city names, request
+`/countries/Spain`; the JSON response is:
+
+```json
+["Seville"]
+```
+
+Run the existing tests from the repository root with:
+
+```bash
+/home/vscode/venv/bin/python -m pytest
+```
+
+The standard Codespaces configuration is `.devcontainer/devcontainer.json`;
+it starts `main:app`. A separate root-level `devcontainer.json` points to
+`webapp.main:app`, but this repository has no `webapp` package. If that
+alternate configuration is selected, its automatic startup target will not
+match the project source.
+
 ## 💪🏽 Exercise
-The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
+This exercise explores the `GET /countries/{country}` route, which returns a
+country's city names, and how to test the API's historical weather responses.
 
 As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
 
